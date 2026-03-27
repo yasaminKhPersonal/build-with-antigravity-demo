@@ -61,6 +61,13 @@ def register_routes(app: Flask) -> None:
         events = Event.query.order_by(Event.date.asc()).all()
         return render_template('index.html', events=events)
 
+    @app.route('/about')
+    def about():
+        """
+        About route: Displays the static About Us page.
+        """
+        return render_template('about.html')
+
     @app.route('/add', methods=['GET', 'POST'])
     def add_event():
         """
