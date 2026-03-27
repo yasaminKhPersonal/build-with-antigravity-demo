@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-5 align-items-center">
+    <div class="col-md-8">
+        <h1 class="display-5 fw-bold mb-3">Upcoming Conferences</h1>
+        <p class="text-secondary fs-5">Track and discover your next tech events to level up your career.</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+        <a href="{{ url_for('add_event') }}" class="btn btn-primary-custom btn-lg">
+            <i class="bi bi-calendar-plus me-2"></i> Add New Event
+        </a>
+    </div>
+</div>
+
+{% if events %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for event in events %}
+    <div class="col">
+        <div class="event-card">
+            <div class="event-date-badge">
+                <i class="bi bi-clock me-1"></i> {{ event.date.strftime('%b %d, %Y') }}
+            </div>
+            
+            <h3 class="event-title">{{ event.title }}</h3>
+            
+            {% if event.location %}
+            <div class="event-location">
+                <i class="bi bi-geo-alt-fill text-danger"></i> {{ event.location }}
+            </div>
+            {% endif %}
+            
+            {% if event.description %}
+            <p class="event-desc">{{ event.description[:120] }}{% if event.description|length > 120 %}...{% endif %}</p>
+            {% endif %}
+            
+            {% if event.url %}
+            <div class="mt-auto pt-3 border-top border-secondary border-opacity-25 mt-3">
+                <a href="{{ event.url }}" target="_blank" class="btn btn-outline-custom btn-sm w-100 mt-2">
+                    Visit Website <i class="bi bi-box-arrow-up-right ms-1"></i>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <i class="bi bi-calendar-x"></i>
+    <h3>No Events Tracked Yet</h3>
+    <p>You haven't added any upcoming conferences to your tracker.</p>
+    <a href="{{ url_for('add_event') }}" class="btn btn-primary-custom px-4">Get Started</a>
+</div>
+{% endif %}
+
+{% endblock %}
